@@ -8,6 +8,9 @@ out/
 # intermediates (AGENTS.md: never commit)
 .tmp/
 
+# empty nested repo left in the workspace by mistake
+opslens/
+
 # deployment
 .vercel/
 
