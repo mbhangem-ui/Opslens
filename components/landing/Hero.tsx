@@ -10,7 +10,7 @@ interface HeroProps {
 
 const NAV = [
   { label: "Product", href: "#top" },
-  { label: "How it works", href: "#services" },
+  { label: "Demo", href: "/analyze" },
   { label: "Sources", href: "#partners" },
   { label: "Contact", href: "#contact" },
 ];
@@ -54,10 +54,10 @@ export default function Hero({ mode, onMode }: HeroProps) {
         </nav>
 
         <div className="right-pills">
-          <a className="pill pill-ghost" href="#services">
-            Docs
+          <a className="pill pill-ghost" href="/analyze">
+            Demo
           </a>
-          <a className="pill pill-solid" href="#services">
+          <a className="pill pill-solid" href="/analyze">
             Try OpsLens
             <span className="arrow-circle">
               <ArrowIcon />

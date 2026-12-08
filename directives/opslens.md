@@ -86,6 +86,8 @@ UI: loading skeletons, empty states, error boundaries, no-results states, keyboa
 
 ## Improvement log (living)
 
+- **Analyzer v1 built** at `/analyze`: CSV upload with auto column detection, built-in Campus/Industry sample logs (try + download), client-side mining engine (`lib/mining.ts`: DFG, variants, KPI, bottlenecks, rework, automation heuristics), React Flow process map, KPI cards, bottleneck/automation panels and variant table. Sample data is deterministic (`lib/sample-logs.ts`). 25 Vitest tests cover motion math, modes, parsing/mining and the sample logs end-to-end.
+- **React Flow gotcha**: custom nodes need explicit `<Handle>` elements or edges silently fail to render. Keep the attribution (hiding it requires a Pro license).
 - **Landing v1 built** with the Nightward design DNA adapted to OpsLens: dark frame + pale stage with notched tabs and concave fillets, `--u` layout unit, measured WAAPI motion (title slide, staggered card rise), 90u/s marquee, butter hover crossfade on cards, Campus/Industry mood pills persisted in `localStorage`, self-made gradient/process-graph hero art (no remote videos), Lenis smooth scroll, reduced-motion support.
 - **Quality gate**: Lighthouse on the landing returns Accessibility 100, Best Practices 100, SEO 100. Re-run after every major UI change.
 - **Testing**: Vitest wired up (`npm test`), covering motion keyframe math and mode config.

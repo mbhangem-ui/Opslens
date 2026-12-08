@@ -39,7 +39,7 @@ Everything runs client-side: no backend, no database, and no data leaves the bro
 
 ## Status
 
-Landing page implemented. Upload flow, mining dashboard and report export are in progress.
+Landing page and a working analyzer are implemented: upload a CSV (or use the built-in Campus/Industry sample logs), and get a process map, KPIs, bottlenecks, rework and automation candidates. Report export, the what-if simulator and richer case views are in progress.
 
 ## Development
 
