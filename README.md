@@ -66,3 +66,14 @@ Local notes (Windows): scripts run Webpack instead of Turbopack because this mac
 - Event logs are CSV files with a case id, an activity and a timestamp; the resource column is optional.
 - Timestamps can be unordered and duplicated; the engine normalizes them per case.
 - Demo data is synthetic and clearly labeled; no real company or student data is shipped.
+
+## Evaluation map
+
+| Criterion | How OpsLens addresses it |
+| --- | --- |
+| **Code quality** | TypeScript strict, ESLint (`eslint-config-next` core-web-vitals + TS), small typed modules (`lib/mining.ts`, hooks, motion helpers), comments on non-obvious decisions. |
+| **Security** | 100% client-side (no server, database or secrets), security headers, CSV input validation and row skipping, no `dangerouslySetInnerHTML`, `npm audit` clean. |
+| **Efficiency** | Static pages, single rAF loops, IntersectionObserver-driven motion, memoized graph layout, the process map is loaded on demand. |
+| **Testing** | Vitest: mining engine, CSV parsing and timestamp formats, sample logs end-to-end, modes and motion math (`npm test`). |
+| **Accessibility** | Semantic landmarks, keyboard-operable cards and toggles, `aria-pressed`, `prefers-reduced-motion` support; Lighthouse accessibility 100 on the landing and the analyzer. |
+| **Problem statement alignment** | A real problem in both Campus and Industry verticals, one switchable product, deployable Next.js web app, public repo with this README. |

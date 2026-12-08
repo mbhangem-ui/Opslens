@@ -16,6 +16,7 @@ export default function Landing() {
 
   useEffect(() => {
     const saved = window.localStorage.getItem(MODE_STORAGE_KEY);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is client-only; sync after hydration
     if (isMode(saved)) setMode(saved);
   }, []);
 

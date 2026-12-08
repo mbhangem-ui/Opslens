@@ -526,6 +526,12 @@
   background: #fafafa;
 }
 
+.pm-note {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
 .pm-loading {
   height: 420px;
   display: grid;

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { MODES, type Mode } from "@/lib/modes";
 import { ArrowIcon, HeroGraph, LayersIcon, LogoMark } from "./Icons";
 
@@ -47,22 +48,22 @@ export default function Hero({ mode, onMode }: HeroProps) {
 
         <nav className="nav-pill" aria-label="Main">
           {NAV.map((item) => (
-            <a key={item.label} href={item.href}>
+            <Link key={item.label} href={item.href}>
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="right-pills">
-          <a className="pill pill-ghost" href="/analyze">
+          <Link className="pill pill-ghost" href="/analyze">
             Demo
-          </a>
-          <a className="pill pill-solid" href="/analyze">
+          </Link>
+          <Link className="pill pill-solid" href="/analyze">
             Try OpsLens
             <span className="arrow-circle">
               <ArrowIcon />
             </span>
-          </a>
+          </Link>
         </div>
 
         <div className="hero-copy">

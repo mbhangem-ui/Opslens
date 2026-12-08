@@ -37,16 +37,35 @@ function ActivityNode({ data }: NodeProps) {
 
 const nodeTypes = { activity: ActivityNode };
 
+/** Above this, aggregate visual noise would make the map unreadable and slow. */
+const MAX_NODES = 18;
+
 interface ProcessMapProps {
   nodes: MiningNode[];
   edges: MiningEdge[];
 }
 
 export default function ProcessMap({ nodes, edges }: ProcessMapProps) {
-  const { flowNodes, flowEdges } = useMemo(() => layout(nodes, edges), [nodes, edges]);
+  const { flowNodes, flowEdges, hidden } = useMemo(() => {
+    const ranked = [...nodes]
+      .sort((a, b) => b.count - a.count || a.id.localeCompare(b.id))
+      .slice(0, MAX_NODES);
+    const visible = new Set(ranked.map((node) => node.id));
+    const keptEdges = edges.filter(
+      (edge) => visible.has(edge.source) && visible.has(edge.target)
+    );
+    return { ...layout(ranked, keptEdges), hidden: nodes.length - ranked.length };
+  }, [nodes, edges]);
 
   return (
-    <div className="pm-wrap">
+    <>
+      {hidden > 0 && (
+        <p className="pm-note">
+          Showing the {MAX_NODES} most frequent activities ({hidden} more hidden to keep the map
+          fast).
+        </p>
+      )}
+      <div className="pm-wrap">
       <ReactFlow
         nodes={flowNodes}
         edges={flowEdges}
@@ -61,6 +80,7 @@ export default function ProcessMap({ nodes, edges }: ProcessMapProps) {
         <Controls showInteractive={false} />
       </ReactFlow>
     </div>
+    </>
   );
 }
 

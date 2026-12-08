@@ -1,7 +1,6 @@
 import type { Mode } from "@/lib/modes";
 
 const INK = "#141123";
-const WHITE = "#ffffff";
 const LILAC = "#a9a5f3";
 const BUTTER = "#f8ec9e";
 
@@ -47,7 +46,6 @@ export function LayersIcon() {
     { cy: 32, top: "url(#lg-indigo)", side: "#5b56c2" },
     { cy: 16, top: "url(#lg-lilac)", side: "#8a85e6" },
   ];
-  const halfW = 35.5;
   const halfH = 14;
   const thickness = 5;
 

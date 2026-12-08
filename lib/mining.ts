@@ -97,8 +97,8 @@ export function detectColumns(headers: string[]): ColumnMapping | null {
   return { caseId, activity, timestamp, resource: find(COLUMN_ALIASES.resource) };
 }
 
-/** Accepts ISO, `yyyy-mm-dd hh:mm:ss`, `dd/mm/yyyy`, Excel serials and `Date.parse` formats. */
-export function parseTimestamp(value: string): number | null {
+/** Accepts ISO, `yyyy-mm-dd hh:mm:ss`, `dd/mm/yyyy` (or `mm/dd/yyyy`), Excel serials and `Date.parse` formats. */
+export function parseTimestamp(value: string, dateOrder: "dmy" | "mdy" = "dmy"): number | null {
   const raw = value.trim();
   if (!raw) return null;
 
@@ -111,12 +111,14 @@ export function parseTimestamp(value: string): number | null {
     /^(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{2,4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/
   );
   if (dmy) {
-    const [, day, month, year, hours = "0", minutes = "0", seconds = "0"] = dmy;
+    const [, a, b, year, hours = "0", minutes = "0", seconds = "0"] = dmy;
+    const day = Number(dateOrder === "dmy" ? a : b);
+    const month = Number(dateOrder === "dmy" ? b : a);
     const fullYear = Number(year) < 100 ? 2000 + Number(year) : Number(year);
     const date = new Date(
       fullYear,
-      Number(month) - 1,
-      Number(day),
+      month - 1,
+      day,
       Number(hours),
       Number(minutes),
       Number(seconds)
@@ -128,17 +130,38 @@ export function parseTimestamp(value: string): number | null {
   return Number.isNaN(parsed) ? null : parsed;
 }
 
+/**
+ * Guesses whether ambiguous `dd/mm/yyyy` values are day-first or month-first.
+ * A value with a component above 12 settles it; otherwise we assume day-first.
+ */
+export function detectDateOrder(values: string[]): "dmy" | "mdy" {
+  let dayFirst = 0;
+  let monthFirst = 0;
+
+  for (const value of values) {
+    const match = value.trim().match(/^(\d{1,2})[/\-.](\d{1,2})[/\-.]\d{2,4}/);
+    if (!match) continue;
+    const first = Number(match[1]);
+    const second = Number(match[2]);
+    if (first > 12 && second <= 12) dayFirst += 1;
+    else if (second > 12 && first <= 12) monthFirst += 1;
+  }
+
+  return monthFirst > dayFirst ? "mdy" : "dmy";
+}
+
 /** Turns CSV rows into clean events, reporting unreadable rows instead of throwing. */
 export function toEvents(rows: Record<string, string>[], mapping: ColumnMapping): ParsedLog {
   const events: EventRecord[] = [];
   const warnings: string[] = [];
   let skipped = 0;
+  const dateOrder = detectDateOrder(rows.map((row) => row[mapping.timestamp] ?? ""));
 
   rows.forEach((row, index) => {
     const caseId = (row[mapping.caseId] ?? "").trim();
-    const activity = (row[mapping.activity] ?? "").trim();
+    const activity = (row[mapping.activity] ?? "").trim().replace(/\s+/g, " ");
     const timestampRaw = (row[mapping.timestamp] ?? "").trim();
-    const timestamp = parseTimestamp(timestampRaw);
+    const timestamp = parseTimestamp(timestampRaw, dateOrder);
 
     if (!caseId || !activity || timestamp === null) {
       skipped += 1;

@@ -65,7 +65,8 @@ export function useLenis(enabled: boolean): void {
     let raf = 0;
 
     const loop = (time: number) => {
-      lenis.raf(time);
+      // Skip work while the document is hidden; Lenis catches up on the next frame.
+      if (!document.hidden) lenis.raf(time);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
@@ -105,7 +106,9 @@ export function useEnterOnce(
   enabled = true
 ): void {
   const callback = useRef(onEnter);
-  callback.current = onEnter;
+  useEffect(() => {
+    callback.current = onEnter;
+  });
 
   useEffect(() => {
     if (!enabled) return;
@@ -155,11 +158,18 @@ export function useMarquee(
     let offset = 0;
     let last = performance.now();
     let raf = 0;
+    let onScreen = true;
+
+    // Stop moving the strip when it is off screen or the tab is hidden.
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+    });
+    observer.observe(track);
 
     const tick = (now: number) => {
       const dt = Math.min(now - last, 100) / 1000;
       last = now;
-      if (period > 0) {
+      if (period > 0 && onScreen && !document.hidden) {
         offset = (offset + speedU * u * dt) % period;
         track.style.transform = `translate3d(${-offset}px, 0, 0)`;
       }
@@ -170,6 +180,7 @@ export function useMarquee(
     return () => {
       cancelAnimationFrame(raf);
       resizeObserver.disconnect();
+      observer.disconnect();
     };
   }, [trackRef, setRef, speedU, u, enabled]);
 }

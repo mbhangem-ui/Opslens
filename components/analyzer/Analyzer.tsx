@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Papa from "papaparse";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LogoMark } from "@/components/landing/Icons";
@@ -10,7 +11,7 @@ import {
   type ColumnMapping,
   type MiningResult,
 } from "@/lib/mining";
-import { MODES, MODE_STORAGE_KEY, isMode, type Mode } from "@/lib/modes";
+import { MODE_STORAGE_KEY, isMode, type Mode } from "@/lib/modes";
 import { SAMPLE_LOGS } from "@/lib/sample-logs";
 import ResultsView from "./ResultsView";
 
@@ -29,6 +30,8 @@ const MAPPING_FIELDS = [
   { key: "timestamp", label: "Timestamp", required: true },
   { key: "resource", label: "Resource (optional)", required: false },
 ] as const;
+
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
 
 const SAMPLE_ROWS = [
   ["#1001", "Order placed", "2026-01-05 09:12"],
@@ -50,6 +53,7 @@ export default function Analyzer() {
 
   useEffect(() => {
     const saved = window.localStorage.getItem(MODE_STORAGE_KEY);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is client-only; sync after hydration
     if (isMode(saved)) setMode(saved);
   }, []);
 
@@ -94,6 +98,12 @@ export default function Analyzer() {
   };
 
   const onFile = async (file: File) => {
+    if (file.size > MAX_FILE_BYTES) {
+      setWarnings([
+        `That file is ${(file.size / 1024 / 1024).toFixed(1)} MB. Please keep event logs under 10 MB.`,
+      ]);
+      return;
+    }
     const text = await file.text();
     const parsed = Papa.parse<Record<string, string>>(text, { header: true, skipEmptyLines: true });
     const headers = parsed.meta.fields ?? [];
@@ -139,12 +149,12 @@ export default function Analyzer() {
   return (
     <div className="analyzer">
       <header className="analyzer-bar">
-        <a className="analyzer-logo" href="/">
+        <Link className="analyzer-logo" href="/">
           <span className="analyzer-logo-mark">
             <LogoMark />
           </span>
           OPSLENS
-        </a>
+        </Link>
         <div className="analyzer-modes" role="group" aria-label="Workspace mood">
           <button type="button" aria-pressed={mode === "campus"} onClick={() => changeMode("campus")}>
             Campus
@@ -163,9 +173,9 @@ export default function Analyzer() {
               New log
             </button>
           )}
-          <a className="ghost-btn light" href="/">
+          <Link className="ghost-btn light" href="/">
             ← Home
-          </a>
+          </Link>
         </div>
       </header>
 
