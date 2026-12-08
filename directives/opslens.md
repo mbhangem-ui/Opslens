@@ -86,6 +86,10 @@ UI: loading skeletons, empty states, error boundaries, no-results states, keyboa
 
 ## Improvement log (living)
 
+- **Landing v1 built** with the Nightward design DNA adapted to OpsLens: dark frame + pale stage with notched tabs and concave fillets, `--u` layout unit, measured WAAPI motion (title slide, staggered card rise), 90u/s marquee, butter hover crossfade on cards, Campus/Industry mood pills persisted in `localStorage`, self-made gradient/process-graph hero art (no remote videos), Lenis smooth scroll, reduced-motion support.
+- **Quality gate**: Lighthouse on the landing returns Accessibility 100, Best Practices 100, SEO 100. Re-run after every major UI change.
+- **Testing**: Vitest wired up (`npm test`), covering motion keyframe math and mode config.
 - **Windows dev machine**: Application Control policy blocks Next's native SWC binary (`next-swc.win32-x64-msvc.node`). Fix: WASM SWC fallback + Webpack. Scripts use `next dev --webpack` / `next build --webpack`. If the WASM registry lookup fails, set `$env:npm_config_registry = "https://registry.npmjs.org/"`. If Next claims the WASM package "is not installed", delete the empty `node_modules/next/wasm` folder and rebuild.
 - **PowerShell**: `npm.ps1` is blocked by execution policy. Use `cmd /c "npm ..."` (or `npm.cmd`).
 - **Git**: not on PATH; bundled with GitHub Desktop at `%LOCALAPPDATA%\GitHubDesktop\app-3.7.2\resources\app\git\cmd\git.exe`.
+- **Next 16 generates `AGENTS.md`** at the repo root on `next dev`; commit it with the work so the tree stays clean.
