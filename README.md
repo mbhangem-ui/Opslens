@@ -6,6 +6,9 @@ OpsLens is a browser-based process-mining tool for campuses and businesses: uplo
 
 Built for the _Campus & Industries | Build Smarter Ecosystems_ hackathon.
 
+- Live demo: https://opslens-web-pfn3.vercel.app/
+- Repository: https://github.com/mbhangem-ui/Opslens
+
 ## Problem
 
 Every campus and business runs on processes nobody can actually see: applications bounce between desks, orders get re-packed, tickets loop between teams. Teams usually optimize the diagram on the wall instead of the workflow that really happens.

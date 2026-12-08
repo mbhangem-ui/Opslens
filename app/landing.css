@@ -974,6 +974,7 @@ body {
     top: calc(17 * var(--u));
     font-size: calc(18 * var(--u));
     gap: calc(9 * var(--u));
+    color: var(--ink);
   }
 
   .logo-mark {
@@ -981,6 +982,7 @@ body {
     height: calc(28 * var(--u));
     border-width: calc(1.3 * var(--u));
     border-radius: calc(7 * var(--u));
+    border-color: var(--ink);
   }
 
   .right-pills {
@@ -993,6 +995,8 @@ body {
     height: calc(34 * var(--u));
     font-size: calc(13.5 * var(--u));
     padding: 0 calc(14 * var(--u));
+    color: var(--ink);
+    border-color: rgba(20, 17, 35, 0.45);
   }
 
   .pill-ghost {
@@ -1001,11 +1005,14 @@ body {
 
   .pill-solid {
     padding-left: calc(11 * var(--u));
+    border-color: var(--ink);
   }
 
   .pill .arrow-circle {
     width: calc(19 * var(--u));
     height: calc(19 * var(--u));
+    background: var(--ink);
+    color: #fff;
   }
 
   .nav-pill {
@@ -1118,12 +1125,15 @@ body {
 
   .mode-label {
     font-size: calc(14.5 * var(--u));
+    color: var(--muted);
   }
 
   .mode-pill {
     height: calc(30 * var(--u));
     padding: 0 calc(12 * var(--u));
     font-size: calc(14 * var(--u));
+    color: var(--ink);
+    border-color: rgba(20, 17, 35, 0.45);
   }
 
   /* --- panels --- */
