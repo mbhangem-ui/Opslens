@@ -22,3 +22,6 @@ opslens/
 *.log
 .DS_Store
 Thumbs.db
+
+# launch video output (never committed)
+brag-output/
